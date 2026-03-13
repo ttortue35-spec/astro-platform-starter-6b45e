@@ -1,0 +1,49 @@
+---
+import '../styles/globals.css';
+import '@fontsource-variable/inter/wght.css';
+import interWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+
+interface Props {
+    title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <title>{title}</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <meta name="generator" content={Astro.generator} />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="preload" as="font" type="font/woff2" href={interWoff2} crossorigin />
+        <style>
+            :root {
+                --predictor-bg: #0a0e1a;
+                --predictor-card: #111827;
+                --predictor-border: #1f2937;
+                --predictor-accent: #f59e0b;
+                --predictor-accent-glow: rgba(245, 158, 11, 0.3);
+                --predictor-green: #10b981;
+                --predictor-red: #ef4444;
+                --predictor-blue: #3b82f6;
+                --predictor-purple: #8b5cf6;
+            }
+            body {
+                background: var(--predictor-bg);
+                min-height: 100vh;
+                overflow-x: hidden;
+            }
+            .predictor-bg-pattern {
+                background-image:
+                    radial-gradient(ellipse at 20% 50%, rgba(245, 158, 11, 0.05) 0%, transparent 50%),
+                    radial-gradient(ellipse at 80% 50%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+            }
+        </style>
+    </head>
+    <body class="antialiased text-white predictor-bg-pattern">
+        <slot />
+    </body>
+</html>

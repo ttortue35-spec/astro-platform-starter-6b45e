@@ -1,0 +1,124 @@
+---
+import PredictorLayout from '../../layouts/PredictorLayout.astro';
+---
+
+<PredictorLayout title="BADIALLOVRAI PREDICTOR - Connexion">
+    <div class="flex flex-col items-center justify-center min-h-screen px-4">
+        <!-- Back link -->
+        <a href="/predictor" class="absolute top-6 left-6 text-gray-500 hover:text-white transition-colors no-underline flex items-center gap-1 text-sm">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+            </svg>
+            Retour
+        </a>
+
+        <!-- Login Card -->
+        <div class="w-full max-w-sm">
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20">
+                    <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                    </svg>
+                </div>
+                <h1 class="text-2xl font-bold text-white">Connexion</h1>
+                <p class="mt-2 text-sm text-gray-500">Acc&eacute;dez &agrave; votre espace de pr&eacute;diction</p>
+            </div>
+
+            <form id="login-form" class="space-y-5">
+                <!-- Error message -->
+                <div id="error-msg" class="hidden p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm text-center">
+                </div>
+
+                <!-- Username -->
+                <div>
+                    <label for="username" class="block text-sm font-medium text-gray-400 mb-2">Nom d'utilisateur</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        required
+                        autocomplete="off"
+                        class="w-full px-4 py-3 rounded-lg bg-gray-800/50 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors"
+                        placeholder="Entrez votre nom d'utilisateur"
+                    />
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-400 mb-2">Mot de passe</label>
+                    <div class="relative">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            required
+                            autocomplete="off"
+                            class="w-full px-4 py-3 rounded-lg bg-gray-800/50 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors"
+                            placeholder="Entrez votre mot de passe"
+                        />
+                        <button type="button" id="toggle-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" id="eye-icon">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <button
+                    type="submit"
+                    id="login-btn"
+                    class="w-full px-6 py-3.5 text-base font-bold text-black bg-gradient-to-r from-amber-400 to-amber-500 rounded-lg transition-all duration-300 hover:from-amber-500 hover:to-orange-500 hover:shadow-lg hover:shadow-amber-500/25 active:scale-[0.98] cursor-pointer"
+                >
+                    SE CONNECTER
+                </button>
+            </form>
+        </div>
+
+        <p class="mt-16 text-xs text-gray-600">
+            &copy; 2026 BADIALLOVRAI PREDICTOR
+        </p>
+    </div>
+
+    <script>
+        const form = document.getElementById('login-form') as HTMLFormElement;
+        const errorMsg = document.getElementById('error-msg') as HTMLDivElement;
+        const togglePw = document.getElementById('toggle-password') as HTMLButtonElement;
+        const pwInput = document.getElementById('password') as HTMLInputElement;
+
+        // Toggle password visibility
+        togglePw.addEventListener('click', () => {
+            pwInput.type = pwInput.type === 'password' ? 'text' : 'password';
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = (document.getElementById('username') as HTMLInputElement).value.trim();
+            const password = (document.getElementById('password') as HTMLInputElement).value.trim();
+
+            if (username === 'MARCO' && password === '5400') {
+                // Store auth
+                sessionStorage.setItem('predictor_auth', 'true');
+                window.location.href = '/predictor/dashboard';
+            } else {
+                errorMsg.textContent = 'Identifiants incorrects. Veuillez contacter le propriétaire du bot @Badiallovrai';
+                errorMsg.classList.remove('hidden');
+                // Shake animation
+                form.classList.add('shake');
+                setTimeout(() => form.classList.remove('shake'), 500);
+            }
+        });
+    </script>
+
+    <style>
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .shake {
+            animation: shake 0.4s ease-in-out;
+        }
+    </style>
+</PredictorLayout>
